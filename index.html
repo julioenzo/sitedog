@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaporwave Dogs Hawaii</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff00ff,#00ffff,#ff69b4);
+    min-height:100vh;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:40px 20px;
+    background:rgba(0,0,0,0.3);
+    backdrop-filter:blur(10px);
+}
+
+header h1{
+    font-size:3rem;
+    text-shadow:0 0 15px cyan;
+}
+
+header p{
+    margin-top:10px;
+    font-size:1.2rem;
+}
+
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+    padding:30px 0;
+}
+
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    border:2px solid rgba(255,255,255,0.2);
+    border-radius:15px;
+    overflow:hidden;
+    transition:.4s;
+    cursor:pointer;
+    backdrop-filter:blur(5px);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 25px cyan;
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:15px;
+    text-align:center;
+}
+
+.botao{
+    display:block;
+    margin:40px auto;
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    background:#00ffff;
+    color:black;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.botao:hover{
+    background:white;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.modal img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:15px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,0.3);
+    margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🐕 Dogs 🐕</h1>
+    <p>Cachorros estilosos e seus nomes </p>
+</header>
+
+<div class="container">
+
+    <div class="galeria">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=800" alt="">
+            <h3>Apollo</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800" alt="">
+            <h3>Spike</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=800" alt="">
+            <h3>Thor</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=800" alt="">
+            <h3>Golias</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1525253086316-d0c936c814f8?w=800" alt="">
+            <h3>Família Puppy</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800" alt="">
+            <h3>Rambo</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?w=800" alt="">
+            <h3>Farofa</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a?w=800" alt="">
+            <h3>Brutus</h3>
+        </div>
+
+    </div>
+
+    <button class="botao" onclick="embaralhar()">
+        🔀 Embaralhar Galeria
+    </button>
+
+</div>
+
+<div class="modal" id="modal">
+    <img id="imagemModal">
+</div>
+
+<footer>
+    Enzo Dogs Styles © 2026
+</footer>
+
+<script>
+const cards = document.querySelectorAll(".card");
+const modal = document.getElementById("modal");
+const imagemModal = document.getElementById("imagemModal");
+
+cards.forEach(card=>{
+    card.addEventListener("click",()=>{
+        imagemModal.src = card.querySelector("img").src;
+        modal.style.display="flex";
+    });
+});
+
+modal.addEventListener("click",()=>{
+    modal.style.display="none";
+});
+
+function embaralhar(){
+
+    const galeria = document.querySelector(".galeria");
+
+    for(let i=galeria.children.length;i>=0;i--){
+        galeria.appendChild(
+            galeria.children[Math.random()*i|0]
+        );
+    }
+}
+</script>
+
+</body>
+</html>
